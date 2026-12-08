@@ -1,0 +1,41 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examen1_MoranSteven.RechazosPage"
+             Title="Reporte de rechazos"
+             BackgroundColor="{StaticResource Canvas}">
+    <Grid RowDefinitions="Auto,*" Padding="20,18" RowSpacing="16">
+        <Border Grid.Row="0" BackgroundColor="{StaticResource SoftRose}" StrokeThickness="0" StrokeShape="RoundRectangle 20" Padding="20">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="CALIDAD · REPORTE" FontSize="11" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{StaticResource Rose}" />
+                <Label Text="Bonches rechazados" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource Ink}" />
+                <Label Text="Los rechazos se conservan para seguimiento y no cuentan para el límite de bonches por caja." FontSize="13" TextColor="{StaticResource Muted}" />
+            </VerticalStackLayout>
+        </Border>
+        <CollectionView x:Name="RejectsList" Grid.Row="1" VerticalOptions="Fill" ItemsLayout="VerticalList">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="24" Spacing="8" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label Text="✓" FontSize="36" TextColor="{StaticResource Primary}" HorizontalTextAlignment="Center" />
+                    <Label Text="Sin rechazos registrados" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Ink}" HorizontalTextAlignment="Center" />
+                    <Label Text="Los bonches rechazados aparecerán aquí." FontSize="13" TextColor="{StaticResource Muted}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 16" Padding="15" Margin="0,0,0,9">
+                        <VerticalStackLayout Spacing="5">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding Variedad}" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource Ink}" />
+                                <Label Grid.Column="1" Text="RECHAZADO" FontSize="10" FontAttributes="Bold" TextColor="{StaticResource Rose}" VerticalOptions="Center" />
+                            </Grid>
+                            <Label Text="{Binding CajaInfo}" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                            <Label Text="{Binding BoncheInfo}" FontSize="12" TextColor="{StaticResource Muted}" />
+                            <Border BackgroundColor="{StaticResource SoftRose}" StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="10,7" Margin="0,3,0,0">
+                                <Label Text="{Binding Causa}" FontSize="12" TextColor="{StaticResource Rose}" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

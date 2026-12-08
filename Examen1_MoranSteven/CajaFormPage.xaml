@@ -1,0 +1,28 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examen1_MoranSteven.CajaFormPage"
+             Title="Caja"
+             BackgroundColor="{StaticResource Canvas}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18" Spacing="18">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="CONFIGURACIÓN DE EMPAQUE" FontSize="11" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{StaticResource Muted}" />
+                <Label x:Name="PageHeading" Text="Nueva caja" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                <Label Text="Complete los datos de identificación de la caja." FontSize="14" TextColor="{StaticResource Muted}" />
+            </VerticalStackLayout>
+            <Border BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 20" Padding="18">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Cliente" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Ink}" />
+                    <Entry x:Name="ClienteEntry" Placeholder="Nombre del cliente" MaxLength="120" BackgroundColor="{StaticResource Canvas}" />
+                    <Label Text="Tipo de caja" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Ink}" Margin="0,6,0,0" />
+                    <Picker x:Name="TipoPicker" Title="Seleccione QB o HB" BackgroundColor="{StaticResource Canvas}">
+                        <Picker.Items><x:String>QB</x:String><x:String>HB</x:String></Picker.Items>
+                    </Picker>
+                    <Label Text="Código de etiqueta" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Ink}" Margin="0,6,0,0" />
+                    <Entry x:Name="EtiquetaEntry" Placeholder="Ej. ROS-2026-001" MaxLength="60" BackgroundColor="{StaticResource Canvas}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Guardar caja" Clicked="OnSaveClicked" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

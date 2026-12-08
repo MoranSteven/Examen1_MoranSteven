@@ -1,0 +1,45 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Examen1_MoranSteven.BoncheFormPage"
+             Title="Bonche"
+             BackgroundColor="{StaticResource Canvas}">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,18" Spacing="16">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="REGISTRO DE COSECHA" FontSize="11" CharacterSpacing="1.4" FontAttributes="Bold" TextColor="{StaticResource Muted}" />
+                <Label x:Name="PageHeading" Text="Nuevo bonche" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                <Label Text="Registre la variedad, el origen y la calidad del bonche." FontSize="14" TextColor="{StaticResource Muted}" />
+            </VerticalStackLayout>
+            <Border BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource Line}" StrokeShape="RoundRectangle 20" Padding="18">
+                <VerticalStackLayout Spacing="7">
+                    <Label Text="Variedad" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Ink}" />
+                    <Picker x:Name="VariedadPicker" Title="Seleccione una variedad" ItemDisplayBinding="{Binding Nombre}" SelectedIndexChanged="OnVariedadChanged" BackgroundColor="{StaticResource Canvas}" />
+                    <Label x:Name="RangoLongitudLabel" FontSize="12" TextColor="{StaticResource Primary}" Margin="2,0,0,4" />
+                    <Label Text="Bloque" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Ink}" Margin="0,5,0,0" />
+                    <Entry x:Name="BloqueEntry" Placeholder="Identificación del bloque" MaxLength="80" BackgroundColor="{StaticResource Canvas}" />
+                    <Label Text="Cosechador" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Ink}" Margin="0,5,0,0" />
+                    <Entry x:Name="CosechadorEntry" Placeholder="Nombre de quien cosechó" MaxLength="100" BackgroundColor="{StaticResource Canvas}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,5,0,0">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Tallos" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Ink}" />
+                            <Entry x:Name="TallosEntry" Placeholder="25 o 20" Keyboard="Numeric" BackgroundColor="{StaticResource Canvas}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Longitud (cm)" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Ink}" />
+                            <Entry x:Name="LongitudEntry" Placeholder="Ej. 60" Keyboard="Numeric" BackgroundColor="{StaticResource Canvas}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Border BackgroundColor="{StaticResource SoftRose}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="10,4" Margin="0,8,0,0">
+                        <HorizontalStackLayout Spacing="8">
+                            <CheckBox x:Name="RechazadoCheck" CheckedChanged="OnRejectedChanged" Color="{StaticResource Rose}" />
+                            <Label Text="Marcar como rechazado" VerticalOptions="Center" FontAttributes="Bold" TextColor="{StaticResource Rose}" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <Label x:Name="CausaLabel" Text="Causa del rechazo (obligatoria)" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Rose}" IsVisible="False" Margin="0,5,0,0" />
+                    <Entry x:Name="CausaEntry" Placeholder="Explique el motivo del rechazo" MaxLength="250" IsVisible="False" BackgroundColor="{StaticResource Canvas}" />
+                </VerticalStackLayout>
+            </Border>
+            <Button Text="Guardar bonche" Clicked="OnSaveClicked" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

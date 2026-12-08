@@ -1,0 +1,11 @@
+<Shell
+    x:Class="Examen1_MoranSteven.AppShell"
+    xmlns:local="clr-namespace:Examen1_MoranSteven"
+    Title="Examen1_MoranSteven">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>
